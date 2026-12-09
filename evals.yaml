@@ -1,0 +1,16 @@
+- config: eval/cluster-update-advisor/eval.yaml
+  eval_cases_dir: eval/cluster-update-advisor/cases
+  run: pr
+  parallelism: 3
+  max_turns: 30
+  triggers:
+    - cluster-update/cluster-update-advisor/
+    - cluster-update/product-lifecycle/
+
+- config: eval/product-lifecycle/eval.yaml
+  eval_cases_dir: eval/product-lifecycle/cases
+  run: pr
+  parallelism: 3
+  max_turns: 20
+  triggers:
+    - cluster-update/product-lifecycle/
